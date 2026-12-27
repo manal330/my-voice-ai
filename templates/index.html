@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Voice AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #07140f;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #36d68b;
+            font-size: 36px;
+        }
+
+        .subtitle {
+            color: #b8c9bf;
+            margin-bottom: 35px;
+        }
+
+        .mic {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: none;
+            background: #15945c;
+            color: white;
+            font-size: 42px;
+            cursor: pointer;
+            box-shadow: 0 0 30px #15945c66;
+        }
+
+        .mic:active {
+            transform: scale(0.95);
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 35px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #245b40;
+            background: #10251b;
+            color: white;
+            font-size: 16px;
+        }
+
+        .send {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            background: #36d68b;
+            color: #07140f;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #status {
+            color: #36d68b;
+            margin-top: 25px;
+        }
+
+        footer {
+            margin-top: 50px;
+            color: #71877a;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Voice AI</h1>
+
+        <p class="subtitle">Your AI Assistant</p>
+
+        <button class="mic" id="mic">🎙️</button>
+
+        <p id="status">Press the microphone and speak</p>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="message"
+                placeholder="Ask me anything..."
+            >
+
+            <button class="send" id="send">Send</button>
+        </div>
+
+        <footer>
+            My Voice AI — Built with Python
+        </footer>
+
+    </div>
+
+    <script>
+        const micButton = document.getElementById("mic");
+        const input = document.getElementById("message");
+        const status = document.getElementById("status");
+        const sendButton = document.getElementById("send");
+
+        const SpeechRecognition =
+            window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
+
+        if (SpeechRecognition) {
+            const recognition = new SpeechRecognition();
+
+            recognition.lang = "en-US";
+            recognition.continuous = false;
+
+            micButton.addEventListener("click", () => {
+                recognition.start();
+                status.textContent = "Listening...";
+            });
+
+            recognition.onresult = (event) => {
+                input.value =
+                    event.results[0][0].transcript;
+
+                status.textContent = "Speech recognized!";
+            };
+
+            recognition.onerror = (event) => {
+                status.textContent =
+                    "Microphone error: " + event.error;
+            };
+
+        } else {
+            status.textContent =
+                "Speech recognition is not supported in this browser.";
+        }
+
+        sendButton.addEventListener("click", () => {
+            if (input.value.trim() === "") {
+                status.textContent = "Please enter a message.";
+                return;
+            }
+
+            status.textContent =
+                "AI connection will be added in the next step.";
+        });
+    </script>
+
+</body>
+</html>
